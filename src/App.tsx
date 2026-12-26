@@ -42,41 +42,44 @@ export default function App() {
       <FishPond />
       <main>
         <header className="hero">
-          <div className="sky">
-            <img className="reed reed-left" src="/reeds.svg?v=1" alt="" />
-            <img className="reed reed-mid" src="/reeds.svg?v=1" alt="" />
-            <img className="reed reed-right" src="/reeds.svg?v=1" alt="" />
-            <img className="reed reed-right-mid" src="/reeds.svg?v=1" alt="" />
-            <img className="lily lily-a" src="/lily.svg?v=1" alt="" />
-            <img className="lily lily-b" src="/lily.svg?v=1" alt="" />
-            <img className="lily lily-c" src="/lily.svg?v=1" alt="" />
-            <img className="lily lily-d" src="/pad.svg?v=1" alt="" />
-            <img className="lily lily-e" src="/lily.svg?v=1" alt="" />
-            <img className="lily lily-f" src="/pad.svg?v=1" alt="" />
-            <img className="lily lily-g" src="/lily.svg?v=1" alt="" />
-            <img className="lily lily-h" src="/pad.svg?v=1" alt="" />
-            <img className="lily lily-i" src="/lily.svg?v=1" alt="" />
-            <img className="lily lily-j" src="/pad.svg?v=1" alt="" />
-            <img className="lily lily-k" src="/lily.svg?v=1" alt="" />
-            <img className="lily lily-l" src="/pad.svg?v=1" alt="" />
-            <img className="leaf leaf-a" src="/leaf.svg?v=1" alt="" />
-            <img className="leaf leaf-b" src="/leaf.svg?v=1" alt="" />
-            <img className="leaf leaf-c" src="/leaf.svg?v=1" alt="" />
-            <img className="leaf leaf-d" src="/leaf.svg?v=1" alt="" />
-            <img className="leaf leaf-e" src="/leaf.svg?v=1" alt="" />
-            <img className="leaf leaf-f" src="/leaf.svg?v=1" alt="" />
-            <img className="weed weed-a" src="/duckweed.svg?v=1" alt="" />
-            <img className="weed weed-b" src="/duckweed.svg?v=1" alt="" />
-            <img className="weed weed-c" src="/duckweed.svg?v=1" alt="" />
-            <img className="lotus lotus-a" src="/lotus.svg?v=1" alt="" />
-            <img className="lotus lotus-b" src="/lotus.svg?v=1" alt="" />
-            <img className="lotus lotus-c" src="/lotus.svg?v=1" alt="" />
-            <img className="lotus lotus-d" src="/lotus.svg?v=1" alt="" />
-            <img className="lotus lotus-e" src="/lotus.svg?v=1" alt="" />
-            <img className="lotus lotus-f" src="/lotus.svg?v=1" alt="" />
-            <div className="pond-title" data-pond-avoid>
-              <h1>{profile.name}</h1>
-              <p>software engineer</p>
+          <div className="pond-stage">
+            <div className="sky" />
+            <div className="pond-surface">
+              <img className="reed reed-left" src="/reeds.svg?v=1" alt="" />
+              <img className="reed reed-mid" src="/reeds.svg?v=1" alt="" />
+              <img className="reed reed-right" src="/reeds.svg?v=1" alt="" />
+              <img className="reed reed-right-mid" src="/reeds.svg?v=1" alt="" />
+              <img className="lily lily-a" src="/lily.svg?v=1" alt="" />
+              <img className="lily lily-b" src="/lily.svg?v=1" alt="" />
+              <img className="lily lily-c" src="/lily.svg?v=1" alt="" />
+              <img className="lily lily-d" src="/pad.svg?v=1" alt="" />
+              <img className="lily lily-e" src="/lily.svg?v=1" alt="" />
+              <img className="lily lily-f" src="/pad.svg?v=1" alt="" />
+              <img className="lily lily-g" src="/lily.svg?v=1" alt="" />
+              <img className="lily lily-h" src="/pad.svg?v=1" alt="" />
+              <img className="lily lily-i" src="/lily.svg?v=1" alt="" />
+              <img className="lily lily-j" src="/pad.svg?v=1" alt="" />
+              <img className="lily lily-k" src="/lily.svg?v=1" alt="" />
+              <img className="lily lily-l" src="/pad.svg?v=1" alt="" />
+              <img className="leaf leaf-a" src="/leaf.svg?v=1" alt="" />
+              <img className="leaf leaf-b" src="/leaf.svg?v=1" alt="" />
+              <img className="leaf leaf-c" src="/leaf.svg?v=1" alt="" />
+              <img className="leaf leaf-d" src="/leaf.svg?v=1" alt="" />
+              <img className="leaf leaf-e" src="/leaf.svg?v=1" alt="" />
+              <img className="leaf leaf-f" src="/leaf.svg?v=1" alt="" />
+              <img className="weed weed-a" src="/duckweed.svg?v=1" alt="" />
+              <img className="weed weed-b" src="/duckweed.svg?v=1" alt="" />
+              <img className="weed weed-c" src="/duckweed.svg?v=1" alt="" />
+              <img className="lotus lotus-a" src="/lotus.svg?v=1" alt="" />
+              <img className="lotus lotus-b" src="/lotus.svg?v=1" alt="" />
+              <img className="lotus lotus-c" src="/lotus.svg?v=1" alt="" />
+              <img className="lotus lotus-d" src="/lotus.svg?v=1" alt="" />
+              <img className="lotus lotus-e" src="/lotus.svg?v=1" alt="" />
+              <img className="lotus lotus-f" src="/lotus.svg?v=1" alt="" />
+              <div className="pond-title">
+                <h1>{profile.name}</h1>
+                <p>software engineer</p>
+              </div>
             </div>
           </div>
 

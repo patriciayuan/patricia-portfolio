@@ -16,6 +16,11 @@ import {
 function avoidAlpha(fish: { x: number; y: number }) {
   const x = fish.x * PIXEL_SCALE;
   const y = fish.y * PIXEL_SCALE;
+  const pond = document.querySelector(".sky");
+  if (pond) {
+    const water = pond.getBoundingClientRect();
+    if (y >= water.top && y <= water.bottom) return 1;
+  }
   const zones = document.querySelectorAll("[data-pond-avoid]");
   for (const zone of zones) {
     const rect = zone.getBoundingClientRect();
