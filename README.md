@@ -1,6 +1,6 @@
 # Patricia Yuan
 
-Personal portfolio. Large pixel koi and tiny colored fish schools adapted from [Nagomi](https://github.com/msk1039/nagomi) by Mayank Kadam swim over the page and dart away from the mouse. Nagomi is licensed under PolyForm Noncommercial 1.0.0. Required Notice: Copyright 2026 Mayank Kadam (https://github.com/msk1039).
+Personal portfolio. Pixel koi in several sizes and tiny colored fish schools adapted from [Nagomi](https://github.com/msk1039/nagomi) by Mayank Kadam swim over the page and dart away from the mouse. Nagomi is licensed under PolyForm Noncommercial 1.0.0. Required Notice: Copyright 2026 Mayank Kadam (https://github.com/msk1039).
 
 ```bash
 npm install

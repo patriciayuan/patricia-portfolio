@@ -19,7 +19,7 @@ type Palette = {
 };
 
 const PALETTES: Palette[] = [
-  { body: "#ffe66d", light: "#fff3a0", accent: "#ff8c42", fin: "#ffc857", eye: "#203638" },
+  { body: "#e6c65c", light: "#f3e2a0", accent: "#d7a24a", fin: "#d4b454", eye: "#203638" },
   { body: "#56dffc", light: "#b2f2ff", accent: "#3877ed", fin: "#85edff", eye: "#173b52" },
   { body: "#ff72ad", light: "#ffbad2", accent: "#ffd05e", fin: "#ff9bc2", eye: "#4d2940" },
   { body: "#a8ed48", light: "#ddff8c", accent: "#38bb78", fin: "#c5f56d", eye: "#254535" },

@@ -1,151 +1,237 @@
 export const profile = {
   name: "Patricia Yuan",
   email: "p3yuan@uwaterloo.ca",
+  phone: "(403) 926-0668",
   linkedin: "https://linkedin.com/in/patriciayuan",
+  website: "https://patriciayuan.com",
   school: "University of Waterloo",
   program: "Honours Applied Mathematics",
   focus: "Scientific Computing and Scientific Machine Learning",
-  graduation: "April 2028",
+  graduation: "2028",
 };
 
-export const about = [
-  "applied math at Waterloo",
-  "scientific computing and ML",
-  "I ship production systems",
-];
+export const about = {
+  heading: "about",
+  intro:
+    "I study Honours Applied Mathematics at Waterloo, with a focus on scientific computing and scientific machine learning.",
+  points: [
+    "BMath, 2023–2028",
+    "voice AI, clinic systems, and automation",
+    "I like making slow tools faster and easier to trust",
+  ],
+};
 
-export type Project = {
+export type Pattern = "swirl" | "speckle" | "rays" | "streaks" | "foam" | "bands";
+
+export type CardItem = {
+  id: string;
   title: string;
+  kicker: string;
   period: string;
-  description: string;
-  stack: string[];
-  pattern: "swirl" | "speckle" | "rays" | "streaks" | "foam" | "bands";
+  summary: string;
+  details: string[];
+  tags: string[];
+  pattern: Pattern;
 };
 
-export const projects: Project[] = [
+export const projects: CardItem[] = [
   {
+    id: "portal",
     title: "Property Management Portal",
-    period: "2025",
-    description:
-      "Auth, roles, database policies, and automated email.",
-    stack: ["React", "TypeScript", "Supabase", "Vercel"],
+    kicker: "full-stack app",
+    period: "project",
+    summary: "A rebuilt property portal with auth, roles, and automated email.",
+    details: [
+      "Rebuilt a Google Apps Script property transaction portal as a full-stack application.",
+      "Added authentication, role-based access control, and database security policies.",
+      "Automated email notifications for property transactions.",
+    ],
+    tags: ["React", "TypeScript", "Supabase", "Vercel", "Resend"],
     pattern: "swirl",
   },
   {
+    id: "pulse",
     title: "PULSE",
-    period: "09/2026",
-    description:
-      "Persistent context and follow-ups on 40,000 calls a day.",
-    stack: ["Python", "agents", "async"],
+    kicker: "Aethex AI",
+    period: "2026",
+    summary: "Voice-agent memory and follow-ups on up to 500 calls a day.",
+    details: [
+      "Owned PULSE end to end, from build to live client use.",
+      "Gave voice agents persistent customer context and durable follow-ups.",
+      "Supported up to 500 calls a day.",
+    ],
+    tags: ["Python", "agents", "memory"],
     pattern: "speckle",
   },
   {
+    id: "evals",
     title: "LLM Evaluation Harness",
+    kicker: "Aethex AI",
     period: "2026",
-    description:
-      "Judge, simulated calls, and CI. Caught 9 production bugs.",
-    stack: ["Python", "CI", "evals"],
+    summary: "A test harness that caught 9 production agent bugs.",
+    details: [
+      "Built simulated calls, LLM-as-judge scoring, mutation testing, and CI.",
+      "Caught 9 bugs in production LLM agents before customers did.",
+      "Colleagues adopted the harness, and it became part of the product.",
+    ],
+    tags: ["Python", "CI", "evals"],
     pattern: "rays",
   },
   {
+    id: "hausa",
     title: "Hausa Pocket TTS",
+    kicker: "Aethex AI",
     period: "2026",
-    description:
-      "Fine-tuned Pocket TTS for Hausa and cut character error rate by 60%.",
-    stack: ["PyTorch", "speech", "eval"],
+    summary: "Hausa speech fine-tuning that cut character error rate by 60%.",
+    details: [
+      "Fine-tuned Kyutai Pocket TTS for Hausa.",
+      "Cut speech model character error rate by 60%.",
+      "Built a 10-script pipeline that processed 89.2 hours of audio.",
+    ],
+    tags: ["PyTorch", "TTS", "eval"],
     pattern: "streaks",
   },
   {
+    id: "rag",
     title: "Document RAG",
+    kicker: "Aethex AI",
     period: "2026",
-    description:
-      "Document retrieval and async transcription with structured extraction.",
-    stack: ["RAG", "audio", "Python"],
+    summary: "Retrieval and transcription pipelines for multi-format audio.",
+    details: [
+      "Built retrieval-augmented generation and asynchronous audio transcription pipelines.",
+      "Used token-aware chunking and structured extraction.",
+      "Supported multi-format audio.",
+    ],
+    tags: ["RAG", "audio", "Python"],
     pattern: "foam",
   },
   {
+    id: "clinic",
     title: "Clinic Integrations",
+    kicker: "Cortico",
     period: "2026",
-    description:
-      "FHIR API for clinics, plus a SOAP path for legacy EMR systems.",
-    stack: ["Django", "FHIR", "SOAP"],
+    summary: "FHIR and SOAP paths that clinics rely on.",
+    details: [
+      "Led architecture and lifecycle work on a FHIR API used by clinic customers.",
+      "Built a SOAP integration so legacy EMR systems could stay in the loop.",
+      "Simplified REST, SOAP, Selenium, and RPA paths into shared data models.",
+    ],
+    tags: ["Django", "FHIR", "SOAP"],
     pattern: "bands",
   },
 ];
 
-export type Role = {
-  title: string;
-  company: string;
-  period: string;
-  points: string[];
-  pattern: Project["pattern"];
-};
-
-export const roles: Role[] = [
+export const roles: CardItem[] = [
   {
+    id: "aethex",
     title: "Full-Stack Intern",
-    company: "Aethex AI",
-    period: "09/2026 – 12/2026",
-    points: [
-      "Call Review load: 25.8s to 5.6s.",
-      "Slow-tool wait: 9s to 2.5s.",
-      "SDK fixes and a client integration.",
+    kicker: "Aethex AI · London, UK",
+    period: "Sep 2026 – Dec 2026",
+    summary: "Voice AI performance, evals, and speech systems.",
+    details: [
+      "Made Call Review 4.6x faster, from 25.8s to 5.6s, and first rows from 3.1s to 0.54s.",
+      "Caught 9 production agent bugs with a test harness colleagues later extended.",
+      "Owned PULSE for persistent customer context on up to 500 calls a day.",
+      "Cut Hausa character error rate by 60% with Kyutai Pocket TTS.",
+      "Cut slow-tool dead air from 9s to 2.5s with background agents.",
     ],
+    tags: ["Python", "React", "evals", "TTS"],
     pattern: "streaks",
   },
   {
+    id: "cortico",
     title: "Backend Developer",
-    company: "Cortico",
-    period: "01/2026 – 08/2026",
-    points: [
-      "Owned FHIR for clinic customers.",
-      "Unified REST, SOAP, Selenium, and RPA.",
-      "Cached and deduplicated repeat calls.",
+    kicker: "Cortico Health · Vancouver",
+    period: "Jan 2026 – Aug 2026",
+    summary: "EMR integrations for clinic customers.",
+    details: [
+      "Cut customer support escalations by 40% through FHIR API architecture work.",
+      "Built a SOAP integration for legacy EMR systems.",
+      "Unified 10+ REST, SOAP, Selenium, and RPA paths into standard workflows.",
+      "Sped up Selenium and RPA pipelines with caching and deduplication.",
     ],
+    tags: ["Python", "Django", "FHIR", "SOAP"],
     pattern: "bands",
   },
   {
+    id: "wellcare",
     title: "Automation Engineer",
-    company: "WellCare Insurance",
-    period: "04/2025 – 08/2025",
-    points: [
-      "Cut a document workflow by over 90%.",
-      "Turned 100 PDFs a day into JSON.",
-      "Closed 50+ requests for 100+ users.",
+    kicker: "WellCare Insurance · Markham",
+    period: "Apr 2025 – Aug 2025",
+    summary: "Document workflows for a 100+ person team.",
+    details: [
+      "Cut document-heavy workflow time by over 90% with Python, JavaScript, and Selenium.",
+      "Turned up to 100 PDFs a day into validated JSON with Azure, pdfplumber, and Pandas.",
+      "Closed 50+ requests and bugs for tools used by 100+ people.",
     ],
+    tags: ["Python", "Selenium", "Azure", "Pandas"],
     pattern: "foam",
   },
   {
+    id: "waterloo",
     title: "Applied Mathematics",
-    company: "University of Waterloo",
-    period: "Expected 04/2028",
-    points: [
-      "Scientific computing and ML.",
-      "Neural nets, optimization, math.",
-      "Data structures and systems.",
+    kicker: "University of Waterloo",
+    period: "2023 – 2028",
+    summary: "Honours Applied Mathematics, scientific computing and ML.",
+    details: [
+      "Bachelor of Mathematics, Honours Applied Mathematics.",
+      "Focus: Scientific Computing and Scientific Machine Learning.",
+      "Coursework includes neural networks, scientific ML, optimization, computational linear algebra, data structures, and computer systems.",
     ],
+    tags: ["scientific computing", "ML", "optimization"],
     pattern: "swirl",
   },
+];
+
+export const skills: CardItem[] = [
   {
+    id: "languages",
     title: "Languages",
-    company: "What I write in",
+    kicker: "what I write in",
     period: "current",
-    points: [
-      "Python, TypeScript, SQL, C, C++.",
-      "PyTorch, evals, agents, and RAG.",
-      "React, Django, REST, SOAP, FHIR.",
+    summary: "Python, TypeScript, C/C++, and the rest of the toolkit.",
+    details: [
+      "Python, C/C++, TypeScript, JavaScript, Java, SQL, R, and PHP.",
     ],
+    tags: ["Python", "TypeScript", "C/C++", "SQL"],
     pattern: "speckle",
   },
   {
-    title: "Systems",
-    company: "What I run it on",
+    id: "ml",
+    title: "ML and evals",
+    kicker: "models and measurement",
     period: "current",
-    points: [
-      "Linux, AWS, Docker, Postgres.",
-      "Benchmarks, Git, and CI.",
-      "Selenium when there is no API.",
+    summary: "Training, speech, retrieval, and LLM evaluation.",
+    details: [
+      "PyTorch, TTS fine-tuning, Pandas, benchmarking, and LLM evaluation.",
+      "Agentic workflows and retrieval-augmented generation.",
     ],
+    tags: ["PyTorch", "TTS", "RAG", "evals"],
     pattern: "rays",
+  },
+  {
+    id: "backend",
+    title: "Backend and web",
+    kicker: "services and APIs",
+    period: "current",
+    summary: "APIs, clinic integrations, and product UI.",
+    details: [
+      "FastAPI, Django, asyncio, Node.js, React, REST, SOAP, FHIR, and Selenium.",
+    ],
+    tags: ["FastAPI", "Django", "React", "FHIR"],
+    pattern: "bands",
+  },
+  {
+    id: "systems",
+    title: "Systems",
+    kicker: "where it runs",
+    period: "current",
+    summary: "Linux, cloud, data stores, and everyday tooling.",
+    details: [
+      "Linux, Docker, Redis, PostgreSQL, MySQL, AWS, and Azure.",
+      "Git, Bash, CI, Claude Code, and Cursor.",
+    ],
+    tags: ["Linux", "Docker", "AWS", "CI"],
+    pattern: "streaks",
   },
 ];

@@ -32,14 +32,21 @@ type Palette = {
 
 const PALETTES: Palette[] = [
   { name: "Kohaku", base: "#f1eadb", accent: "#dc4b2f", marking: "#27251f", fin: "#e6ddca" },
+  { name: "Yamabuki", base: "#e8c45a", accent: "#d4a03c", marking: "#8a5a22", fin: "#d8b44c" },
+  { name: "Hi", base: "#dc4b2f", accent: "#c43d28", marking: "#7a2a18", fin: "#d0442c" },
+  { name: "Aka", base: "#e83a28", accent: "#f0c24a", marking: "#6e2218", fin: "#d43224" },
   { name: "Sanke", base: "#f2ebdc", accent: "#df5032", marking: "#20211f", fin: "#e7dece" },
-  { name: "Showa", base: "#eee6d5", accent: "#d9482e", marking: "#242622", fin: "#c9bfaa" },
-  { name: "Ogon", base: "#e7aa31", accent: "#cf7626", marking: "#78431f", fin: "#d9922a" },
+  { name: "Ki Bekko", base: "#e6c258", accent: "#d4653c", marking: "#2a241c", fin: "#d6b24a" },
+  { name: "Orange", base: "#dc4b2f", accent: "#c43d28", marking: "#7a2a18", fin: "#d0442c" },
+  { name: "Ogon", base: "#dcb24e", accent: "#c9923c", marking: "#78431f", fin: "#cda644" },
   { name: "Tancho", base: "#f2ebdc", accent: "#da4430", marking: "#292723", fin: "#e7dece" },
-  { name: "Kohaku", base: "#f1eadb", accent: "#dc4b2f", marking: "#27251f", fin: "#e6ddca" },
-  { name: "Sanke", base: "#f2ebdc", accent: "#df5032", marking: "#20211f", fin: "#e7dece" },
+  { name: "Beni", base: "#de3a28", accent: "#f2d36a", marking: "#5c1c16", fin: "#c83224" },
   { name: "Showa", base: "#eee6d5", accent: "#d9482e", marking: "#242622", fin: "#c9bfaa" },
+  { name: "Kin Kohaku", base: "#e4c15c", accent: "#d4653c", marking: "#27251f", fin: "#d4b24c" },
 ];
+
+// Mostly cream and gold koi, with only a few red and orange fish.
+const PALETTE_PICK = [0, 1, 4, 7, 8, 1, 0, 5, 4, 7, 2, 0, 1, 8, 4, 7, 6, 5, 1, 4, 3, 0, 9, 1];
 
 const PATTERNS: Patch[][] = [
   [
@@ -47,6 +54,9 @@ const PATTERNS: Patch[][] = [
     { position: 0.48, length: 0.115, width: 0.69, offset: -0.12, color: "accent" },
     { position: 0.76, length: 0.085, width: 0.62, offset: 0.16, color: "accent" },
   ],
+  [],
+  [],
+  [],
   [
     { position: 0.19, length: 0.095, width: 0.7, offset: 0.04, color: "accent" },
     { position: 0.58, length: 0.105, width: 0.66, offset: -0.14, color: "accent" },
@@ -54,29 +64,30 @@ const PATTERNS: Patch[][] = [
     { position: 0.79, length: 0.04, width: 0.28, offset: -0.36, color: "marking" },
   ],
   [
-    { position: 0.15, length: 0.082, width: 0.63, offset: -0.05, color: "accent" },
-    { position: 0.53, length: 0.092, width: 0.58, offset: 0.17, color: "accent" },
-    { position: 0.32, length: 0.09, width: 0.72, offset: 0.1, color: "marking" },
-    { position: 0.73, length: 0.105, width: 0.67, offset: -0.14, color: "marking" },
+    { position: 0.18, length: 0.09, width: 0.7, offset: 0.05, color: "accent" },
+    { position: 0.52, length: 0.1, width: 0.64, offset: -0.12, color: "accent" },
+    { position: 0.78, length: 0.07, width: 0.5, offset: 0.14, color: "marking" },
+  ],
+  [
+    { position: 0.2, length: 0.085, width: 0.62, offset: -0.06, color: "accent" },
+    { position: 0.55, length: 0.09, width: 0.58, offset: 0.12, color: "accent" },
   ],
   [],
   [{ position: 0.16, length: 0.07, width: 0.52, offset: 0, color: "accent" }],
   [
-    { position: 0.17, length: 0.09, width: 0.74, offset: 0.04, color: "accent" },
-    { position: 0.48, length: 0.115, width: 0.69, offset: -0.12, color: "accent" },
-    { position: 0.76, length: 0.085, width: 0.62, offset: 0.16, color: "accent" },
-  ],
-  [
-    { position: 0.19, length: 0.095, width: 0.7, offset: 0.04, color: "accent" },
-    { position: 0.58, length: 0.105, width: 0.66, offset: -0.14, color: "accent" },
-    { position: 0.38, length: 0.045, width: 0.3, offset: 0.38, color: "marking" },
-    { position: 0.79, length: 0.04, width: 0.28, offset: -0.36, color: "marking" },
+    { position: 0.22, length: 0.08, width: 0.58, offset: 0.08, color: "accent" },
+    { position: 0.6, length: 0.09, width: 0.54, offset: -0.1, color: "accent" },
   ],
   [
     { position: 0.15, length: 0.082, width: 0.63, offset: -0.05, color: "accent" },
     { position: 0.53, length: 0.092, width: 0.58, offset: 0.17, color: "accent" },
     { position: 0.32, length: 0.09, width: 0.72, offset: 0.1, color: "marking" },
     { position: 0.73, length: 0.105, width: 0.67, offset: -0.14, color: "marking" },
+  ],
+  [
+    { position: 0.17, length: 0.09, width: 0.74, offset: 0.04, color: "accent" },
+    { position: 0.48, length: 0.115, width: 0.69, offset: -0.12, color: "accent" },
+    { position: 0.76, length: 0.085, width: 0.62, offset: 0.16, color: "accent" },
   ],
 ];
 
@@ -94,6 +105,7 @@ export type NagomiKoi = {
   tailEffort: number;
   wanderSeed: number;
   schoolId: number;
+  home: "top" | "bottom" | "free";
   palette: Palette;
   patches: Patch[];
   spine: Vec2[];
@@ -121,35 +133,72 @@ function makeSpine(x: number, y: number, heading: number, bodyLength: number): V
   }));
 }
 
+type KoiSize = "large" | "medium" | "small";
+
+function headerBand(pondHeight: number) {
+  return Math.max(48, pondHeight);
+}
+
+function spawnTop(width: number, pondHeight: number) {
+  const band = headerBand(pondHeight);
+  return {
+    x: width * 0.22 + Math.random() * Math.max(24, width * 0.56),
+    y: band * 0.22 + Math.random() * Math.max(18, band * 0.52),
+  };
+}
+
+function spawnY(height: number, home: NagomiKoi["home"], pondHeight = height * 0.22) {
+  if (home === "top") return spawnTop(16, pondHeight).y;
+  if (home === "bottom") return height * 0.78 + Math.random() * Math.max(18, height * 0.16);
+  return 16 + Math.random() * Math.max(16, height - 32);
+}
+
 function createKoi(
   width: number,
   height: number,
   index: number,
-  size: "large" | "small",
-  spawn?: { x: number; y: number; heading: number; schoolId: number; paletteIndex: number },
+  size: KoiSize,
+  spawn?: {
+    x: number;
+    y: number;
+    heading: number;
+    schoolId: number;
+    paletteIndex: number;
+    home?: NagomiKoi["home"];
+  },
 ): NagomiKoi {
   const heading = spawn?.heading ?? Math.random() * Math.PI * 2;
+  const home = spawn?.home ?? (size === "large" ? "top" : "free");
   const bodyLength =
-    size === "small" ? 8.5 + (index % 3) * 1.4 : 18 + (index % 3) * 3.5;
+    size === "small"
+      ? 8.6 + (index % 3) * 1.15
+      : size === "medium"
+        ? 13.4 + (index % 3) * 1.35
+        : 19.5 + (index % 4) * 2.4;
   const x = spawn?.x ?? 16 + Math.random() * Math.max(16, width - 32);
-  const y = spawn?.y ?? 16 + Math.random() * Math.max(16, height - 32);
+  const y = spawn?.y ?? spawnY(height, home);
   const cruiseSpeed =
-    size === "small" ? 15 + (index % 3) * 1.2 : 11 + (index % 4) * 1.4;
-  const paletteIndex = spawn?.paletteIndex ?? index;
+    size === "small"
+      ? 14.5 + (index % 3) * 1.1
+      : size === "medium"
+        ? 12.2 + (index % 3) * 1.1
+        : 10.4 + (index % 4) * 1.2;
+  const paletteIndex = PALETTE_PICK[(spawn?.paletteIndex ?? index) % PALETTE_PICK.length];
   return {
     x,
     y,
     heading,
     speed: cruiseSpeed,
     cruiseSpeed,
-    maxSpeed: cruiseSpeed * (size === "small" ? 1.95 : 1.85),
-    turnStrength: (size === "small" ? 6.2 : 4.6) + (index % 3) * 0.5,
+    maxSpeed: cruiseSpeed * (size === "large" ? 1.85 : 1.95),
+    turnStrength: (size === "small" ? 6.2 : size === "medium" ? 5.3 : 4.6) + (index % 3) * 0.5,
     bodyLength,
-    bodyWidth: bodyLength * (size === "small" ? 0.22 : 0.2),
+    bodyWidth: bodyLength * (size === "large" ? 0.2 : 0.215),
     swimPhase: Math.random() * Math.PI * 2,
     tailEffort: 0.6,
     wanderSeed: spawn ? spawn.schoolId * 17 + index * 0.4 : Math.random() * 100,
     schoolId: spawn?.schoolId ?? -1,
+    home,
     palette: PALETTES[paletteIndex % PALETTES.length],
     patches: PATTERNS[paletteIndex % PATTERNS.length],
     spine: makeSpine(x, y, heading, bodyLength),
@@ -159,32 +208,40 @@ function createKoi(
 export function createSchool(
   width: number,
   height: number,
-  largeCount = 8,
-  schoolCount = 0,
-  fishPerSchool = 5,
+  pondHeight = Math.max(48, height * 0.22),
+  largeTopCount = 10,
+  largeBottomCount = 3,
+  mediumCount = 6,
+  smallCount = 5,
 ): NagomiKoi[] {
-  const large = Array.from({ length: largeCount }, (_, index) =>
-    createKoi(width, height, index, "large"),
+  const largeTop = Array.from({ length: largeTopCount }, (_, index) => {
+    const spawn = spawnTop(width, pondHeight);
+    return createKoi(width, height, index, "large", {
+      x: spawn.x,
+      y: spawn.y,
+      heading: Math.random() * Math.PI * 2,
+      schoolId: -1,
+      paletteIndex: index,
+      home: "top",
+    });
+  });
+  const largeBottom = Array.from({ length: largeBottomCount }, (_, index) =>
+    createKoi(width, height, largeTopCount + index, "large", {
+      x: 16 + Math.random() * Math.max(16, width - 32),
+      y: spawnY(height, "bottom"),
+      heading: Math.random() * Math.PI * 2,
+      schoolId: -1,
+      paletteIndex: largeTopCount + index,
+      home: "bottom",
+    }),
   );
-  const small: NagomiKoi[] = [];
-  for (let schoolId = 0; schoolId < schoolCount; schoolId++) {
-    const heading = Math.random() * Math.PI * 2;
-    const cx = 28 + Math.random() * Math.max(24, width - 56);
-    const cy = 28 + Math.random() * Math.max(24, height - 56);
-    for (let member = 0; member < fishPerSchool; member++) {
-      const index = largeCount + schoolId * fishPerSchool + member;
-      small.push(
-        createKoi(width, height, index, "small", {
-          x: Math.min(width - 10, Math.max(10, cx + (Math.random() - 0.5) * 18)),
-          y: Math.min(height - 10, Math.max(10, cy + (Math.random() - 0.5) * 18)),
-          heading: heading + (Math.random() - 0.5) * 0.35,
-          schoolId,
-          paletteIndex: schoolId,
-        }),
-      );
-    }
-  }
-  return [...large, ...small];
+  const medium = Array.from({ length: mediumCount }, (_, index) =>
+    createKoi(width, height, largeTopCount + largeBottomCount + index, "medium"),
+  );
+  const small = Array.from({ length: smallCount }, (_, index) =>
+    createKoi(width, height, largeTopCount + largeBottomCount + mediumCount + index, "small"),
+  );
+  return [...largeTop, ...largeBottom, ...medium, ...small];
 }
 
 export function stepSchool(
@@ -194,6 +251,7 @@ export function stepSchool(
   height: number,
   dt: number,
   time: number,
+  pondHeight = Math.max(48, height * 0.22),
 ) {
   for (let i = 0; i < school.length; i++) {
     const fish = school[i];
@@ -251,6 +309,14 @@ export function stepSchool(
       desiredY += (alignY / neighbors) * 1.7;
       desiredX += ((cohesionX / neighbors - fish.x) / 42) * 1.15;
       desiredY += ((cohesionY / neighbors - fish.y) / 42) * 1.15;
+    }
+
+    if (fish.home === "top") {
+      const band = headerBand(pondHeight);
+      if (fish.y > band * 0.92) desiredY -= 0.85 + ((fish.y - band * 0.92) / Math.max(12, band * 0.2)) * 1.4;
+    } else if (fish.home === "bottom") {
+      const limit = height * 0.7;
+      if (fish.y < limit) desiredY += 0.85 + ((limit - fish.y) / Math.max(24, height - limit)) * 1.4;
     }
 
     const margin = 14;

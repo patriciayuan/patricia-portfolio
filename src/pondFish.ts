@@ -330,7 +330,7 @@ export function stepSchool(
     fish.y += Math.sin(fish.heading) * fish.speed * dt;
     fish.x = Math.min(width - 6, Math.max(6, fish.x));
     fish.y = Math.min(height - 6, Math.max(6, fish.y));
-    fish.swimPhase += (0.9 + fish.speed * 0.16) * dt * 6;
+    fish.swimPhase += (0.45 + (fish.speed / fish.maxSpeed) * 3.4) * dt;
   }
 }
 

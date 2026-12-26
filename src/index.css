@@ -45,11 +45,17 @@ a {
   color: inherit;
 }
 
+.page {
+  position: relative;
+  min-height: 100vh;
+}
+
 .fish-pond {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
   z-index: 2;
   image-rendering: pixelated;
@@ -72,17 +78,17 @@ main {
 
 .pond-stage {
   position: relative;
-  min-height: 310px;
+  min-height: min(64vh, 560px);
 }
 
 .sky {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  min-height: 310px;
+  min-height: min(64vh, 560px);
   background:
-    url("/pond-tile.svg?v=4") 0 0 / 32px 32px,
-    #5282a5;
+    url("/pond-tile.svg?v=18") 0 0 / 960px 540px,
+    #6395b9;
   padding: 18px 10px 24px;
   image-rendering: pixelated;
 }
@@ -118,247 +124,172 @@ main {
 .lily,
 .lotus,
 .leaf,
-.weed {
+.weed,
+.cattail,
+.fern,
+.bloom,
+.moss {
   position: absolute;
   image-rendering: pixelated;
   pointer-events: none;
   z-index: 3;
 }
 
+.lily,
+.leaf,
+.bloom,
+.lotus {
+  filter: drop-shadow(3px 4px 0 rgba(10, 43, 38, 0.48));
+}
+
 .reed {
+  width: 48px;
+  height: 78px;
+  bottom: 16px;
+}
+
+.reed-left { left: 8px; }
+.reed-mid {
+  left: 50px;
   width: 36px;
-  height: 56px;
+  height: 60px;
   bottom: 18px;
 }
-
-.reed-left {
-  left: 8px;
-}
-
-.reed-mid {
-  left: 42px;
-  width: 28px;
-  height: 44px;
+.reed-left-far {
+  left: 86px;
+  width: 30px;
+  height: 50px;
   bottom: 20px;
 }
-
 .reed-right {
   right: 10px;
   transform: scaleX(-1);
 }
-
 .reed-right-mid {
-  right: 42px;
-  width: 28px;
-  height: 44px;
+  right: 50px;
+  width: 36px;
+  height: 60px;
+  bottom: 18px;
+  transform: scaleX(-1);
+}
+.reed-right-far {
+  right: 88px;
+  width: 30px;
+  height: 50px;
   bottom: 20px;
   transform: scaleX(-1);
 }
 
-.lily {
-  width: 48px;
-  height: 48px;
+.cattail {
+  width: 26px;
+  height: 90px;
+  bottom: 14px;
 }
+.cattail-a { left: 18%; }
+.cattail-b { right: 17%; transform: scaleX(-1); }
+.cattail-c { left: 7%; width: 22px; height: 74px; }
+.cattail-d { right: 6%; width: 22px; height: 74px; transform: scaleX(-1); }
 
-.lily-a {
-  top: 14px;
-  left: 3%;
-}
-
-.lily-b {
-  top: 36px;
-  right: 3%;
-  width: 42px;
-  height: 42px;
-}
-
-.lily-c {
-  bottom: 34px;
-  left: 14%;
+.fern {
   width: 34px;
-  height: 34px;
+  height: 44px;
+  bottom: 18px;
+}
+.fern-a { left: 12%; }
+.fern-b { right: 12%; transform: scaleX(-1); }
+.fern-c { left: 24%; width: 28px; height: 36px; }
+
+.lily {
+  width: 64px;
+  height: 64px;
 }
 
-.lily-d {
-  top: 88px;
-  left: 1.5%;
+.lily-a { top: 14px; left: 2%; width: 124px; height: 124px; }
+.lily-b { top: 38px; right: 2.5%; width: 86px; height: 86px; }
+.lily-c { bottom: 44px; left: 12%; width: 76px; height: 76px; }
+.lily-d { top: 124px; left: 0.8%; width: 70px; height: 70px; }
+.lily-e { bottom: 48px; right: 2%; width: 116px; height: 116px; }
+.lily-f { top: 18px; right: 12%; width: 58px; height: 58px; }
+.lily-g { top: 206px; left: 3%; width: 74px; height: 74px; }
+.lily-h { top: 222px; right: 3.5%; width: 66px; height: 66px; }
+.lily-i { top: 8px; left: 15%; width: 62px; height: 62px; }
+.lily-j { top: 12px; right: 19%; width: 54px; height: 54px; }
+.lily-k { bottom: 32px; left: 21%; width: 92px; height: 92px; }
+.lily-l { bottom: 30px; right: 21%; width: 60px; height: 60px; }
+.lily-m { top: 164px; left: 10%; width: 56px; height: 56px; }
+.lily-n { top: 152px; right: 10%; width: 52px; height: 52px; }
+.lily-o { top: 80px; right: 7%; width: 104px; height: 104px; }
+.lily-p { bottom: 22px; left: 1.5%; width: 78px; height: 78px; }
+.lily-q { bottom: 18px; right: 1.5%; width: 86px; height: 86px; }
+.lily-r { bottom: 26px; left: 9%; width: 58px; height: 58px; }
+.lily-s { bottom: 24px; right: 9%; width: 62px; height: 62px; }
+.lily-t { top: 118px; left: 18%; width: 48px; height: 48px; }
+.lily-u { top: 108px; right: 18%; width: 52px; height: 52px; }
+
+.bloom {
+  width: 64px;
+  height: 64px;
+}
+.bloom-a { top: 22px; left: 7%; }
+.bloom-b { top: 56px; right: 15%; width: 54px; height: 54px; }
+.bloom-c { bottom: 68px; left: 17%; width: 50px; height: 50px; }
+.bloom-d { bottom: 82px; right: 8%; width: 58px; height: 58px; }
+
+.leaf {
   width: 38px;
   height: 38px;
 }
-
-.lily-e {
-  bottom: 42px;
-  right: 3%;
-  width: 46px;
-  height: 46px;
-}
-
-.lily-f {
-  top: 18px;
-  right: 14%;
-  width: 30px;
-  height: 30px;
-}
-
-.lily-g {
-  top: 132px;
-  left: 4%;
-  width: 36px;
-  height: 36px;
-}
-
-.lily-h {
-  top: 148px;
-  right: 5%;
-  width: 32px;
-  height: 32px;
-}
-
-.lily-i {
-  top: 8px;
-  left: 18%;
-  width: 34px;
-  height: 34px;
-}
-
-.lily-j {
-  top: 10px;
-  right: 20%;
-  width: 28px;
-  height: 28px;
-}
-
-.lily-k {
-  bottom: 28px;
-  left: 22%;
-  width: 30px;
-  height: 30px;
-}
-
-.lily-l {
-  bottom: 26px;
-  right: 22%;
-  width: 34px;
-  height: 34px;
-}
-
-.leaf {
-  width: 28px;
-  height: 28px;
-}
-
-.leaf-a {
-  top: 64px;
-  left: 8%;
-  transform: rotate(-18deg);
-}
-
-.leaf-b {
-  top: 118px;
-  right: 2%;
-  width: 24px;
-  height: 24px;
-  transform: rotate(22deg);
-}
-
-.leaf-c {
-  bottom: 28px;
-  right: 12%;
-  width: 22px;
-  height: 22px;
-  transform: rotate(-8deg);
-}
-
-.leaf-d {
-  top: 168px;
-  left: 16%;
-  width: 20px;
-  height: 20px;
-  transform: rotate(14deg);
-}
-
-.leaf-e {
-  top: 72px;
-  right: 10%;
-  width: 22px;
-  height: 22px;
-  transform: rotate(-26deg);
-}
-
-.leaf-f {
-  bottom: 52px;
-  left: 9%;
-  width: 24px;
-  height: 24px;
-  transform: rotate(18deg);
-}
+.leaf-a { top: 92px; left: 7%; transform: rotate(-18deg); }
+.leaf-b { top: 188px; right: 2%; width: 28px; height: 28px; transform: rotate(22deg); }
+.leaf-c { bottom: 36px; right: 14%; width: 26px; height: 26px; transform: rotate(-8deg); }
+.leaf-d { top: 268px; left: 15%; width: 24px; height: 24px; transform: rotate(14deg); }
+.leaf-e { top: 108px; right: 12%; width: 26px; height: 26px; transform: rotate(-26deg); }
+.leaf-f { bottom: 78px; left: 8%; width: 28px; height: 28px; transform: rotate(18deg); }
+.leaf-g { top: 48px; left: 27%; width: 22px; height: 22px; transform: rotate(-12deg); }
+.leaf-h { bottom: 64px; right: 26%; width: 24px; height: 24px; transform: rotate(20deg); }
+.leaf-i { bottom: 22px; left: 16%; width: 30px; height: 30px; transform: rotate(-16deg); }
+.leaf-j { bottom: 20px; right: 16%; width: 28px; height: 28px; transform: rotate(18deg); }
+.leaf-k { bottom: 54px; left: 4%; width: 26px; height: 26px; transform: rotate(12deg); }
+.leaf-l { bottom: 58px; right: 4%; width: 26px; height: 26px; transform: rotate(-14deg); }
 
 .weed {
-  width: 36px;
-  height: 26px;
+  width: 62px;
+  height: 44px;
 }
+.weed-a { top: 72px; left: 11%; }
+.weed-b { top: 80px; right: 17%; width: 54px; height: 38px; }
+.weed-c { bottom: 88px; right: 19%; width: 50px; height: 36px; }
+.weed-d { top: 242px; left: 7%; width: 56px; height: 40px; }
+.weed-e { bottom: 112px; left: 25%; width: 48px; height: 34px; }
+.weed-f { top: 18px; left: 28%; width: 52px; height: 38px; }
+.weed-g { bottom: 28px; right: 28%; width: 50px; height: 36px; }
+.weed-h { bottom: 18px; left: 18%; width: 58px; height: 40px; }
+.weed-i { bottom: 16px; right: 18%; width: 56px; height: 38px; }
+.weed-j { bottom: 70px; left: 14%; width: 46px; height: 32px; }
 
-.weed-a {
-  top: 58px;
-  left: 12%;
+.moss {
+  width: 64px;
+  height: 30px;
 }
-
-.weed-b {
-  top: 62px;
-  right: 16%;
-  width: 32px;
-  height: 22px;
-}
-
-.weed-c {
-  bottom: 58px;
-  right: 18%;
-  width: 30px;
-  height: 22px;
-}
+.moss-a { bottom: 20px; left: 32%; }
+.moss-b { bottom: 22px; right: 31%; width: 56px; }
+.moss-c { top: 300px; left: 5%; width: 48px; }
+.moss-d { bottom: 18px; left: 6%; width: 52px; }
+.moss-e { bottom: 18px; right: 6%; width: 52px; }
 
 .lotus {
-  width: 28px;
-  height: 28px;
+  width: 40px;
+  height: 40px;
 }
-
-.lotus-a {
-  top: 24px;
-  left: 9%;
-}
-
-.lotus-b {
-  top: 48px;
-  right: 8%;
-}
-
-.lotus-c {
-  bottom: 48px;
-  right: 9%;
-  width: 24px;
-  height: 24px;
-}
-
-.lotus-d {
-  top: 96px;
-  left: 5%;
-  width: 22px;
-  height: 22px;
-}
-
-.lotus-e {
-  top: 18px;
-  left: 26%;
-  width: 22px;
-  height: 22px;
-}
-
-.lotus-f {
-  bottom: 36px;
-  left: 28%;
-  width: 20px;
-  height: 20px;
-}
+.lotus-a { top: 30px; left: 10%; }
+.lotus-b { top: 52px; right: 8%; }
+.lotus-c { bottom: 64px; right: 9%; width: 34px; height: 34px; }
+.lotus-d { top: 142px; left: 4.5%; width: 32px; height: 32px; }
+.lotus-e { top: 20px; left: 23%; width: 30px; height: 30px; }
+.lotus-f { bottom: 48px; left: 28%; width: 28px; height: 28px; }
+.lotus-g { top: 192px; right: 6.5%; width: 32px; height: 32px; }
+.lotus-h { bottom: 58px; left: 6%; width: 30px; height: 30px; }
+.lotus-i { bottom: 56px; right: 5.5%; width: 30px; height: 30px; }
 
 .pond-title {
   position: absolute;
@@ -368,7 +299,7 @@ main {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 52px 28px 58px;
+  padding: 72px 28px 78px;
   text-align: center;
 }
 
@@ -406,10 +337,18 @@ main {
   padding: 8px 48px 10px 36px;
 }
 
+.about-intro {
+  margin: 0 0 10px;
+  max-width: 560px;
+  font-size: 18px;
+  font-weight: 500;
+  color: #1a4768;
+}
+
 .about ul {
   margin: 0;
   padding-left: 18px;
-  max-width: 420px;
+  max-width: 560px;
   font-size: 18px;
   font-weight: 500;
   color: #1a4768;
@@ -460,6 +399,10 @@ main {
   gap: 10px;
 }
 
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
 .card {
   position: relative;
   z-index: 4;
@@ -498,79 +441,93 @@ main {
   text-align: right;
 }
 
-.card-detail {
-  position: absolute;
-  inset: 6px;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 8px 8px 7px;
-  background: #326285;
-  color: #f5f9fc;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 140ms ease;
-  box-shadow: inset 0 0 0 2px #d3e6f4;
-}
-
 .card:hover,
 .card:focus,
-.card:focus-visible,
-.card.is-open {
+.card:focus-visible {
   z-index: 4;
-}
-
-.card:hover .card-detail,
-.card:focus .card-detail,
-.card:focus-visible .card-detail,
-.card.is-open .card-detail {
-  opacity: 1;
-  pointer-events: auto;
+  filter: brightness(1.06);
 }
 
 .card:focus-visible {
   box-shadow: inset 0 0 0 3px #f3ead0;
 }
 
-.detail-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  align-items: flex-start;
-}
-
-.detail-head h3 {
-  margin: 0;
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.detail-head span {
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-align: right;
-  text-transform: uppercase;
-}
-
-.card-detail p,
-.card-detail ul {
-  margin: 0;
-  font-size: 13px;
-  line-height: 1.25;
-}
-
 .stack {
   letter-spacing: 0.01em;
 }
 
-.card-detail ul {
-  padding-left: 13px;
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(16, 43, 62, 0.46);
 }
 
-.card-detail li + li {
-  margin-top: 2px;
+.popup {
+  width: min(520px, 100%);
+  max-height: min(78vh, 640px);
+  overflow: auto;
+  padding: 18px 18px 16px;
+  background: #326285;
+  color: #f5f9fc;
+  box-shadow:
+    inset 0 0 0 3px #d3e6f4,
+    6px 6px 0 #173b55;
+}
+
+.popup-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.popup-kicker,
+.popup-period {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d3e6f4;
+}
+
+.popup h3 {
+  margin: 8px 0 4px;
+  font-family: var(--sans);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.popup-summary {
+  margin: 10px 0 0;
+  font-size: 16px;
+}
+
+.popup ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+}
+
+.popup li + li {
+  margin-top: 6px;
+}
+
+.popup .stack {
+  margin: 14px 0 0;
+  color: #d3e6f4;
+}
+
+.popup-close {
+  border: 0;
+  padding: 4px 8px;
+  background: #244963;
+  color: #f5f9fc;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 2px #d3e6f4;
 }
 
 .pattern-swirl { background-image: url("/patterns/swirl.svg?v=7"); }
@@ -596,8 +553,9 @@ footer p {
 
 .links {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 18px;
+  gap: 12px 18px;
 }
 
 .credit {
@@ -607,7 +565,8 @@ footer p {
 }
 
 @media (max-width: 980px) {
-  .grid {
+  .grid,
+  .grid-4 {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -631,11 +590,11 @@ footer p {
 
   .pond-stage,
   .sky {
-    min-height: 262px;
+    min-height: 380px;
   }
 
   .pond-title {
-    padding: 40px 18px 46px;
+    padding: 52px 18px 58px;
   }
 
   .pond-title h1 {
@@ -647,32 +606,79 @@ footer p {
     letter-spacing: 1px;
   }
 
+  .lily-a {
+    width: 88px;
+    height: 88px;
+  }
+
+  .lily-e {
+    width: 78px;
+    height: 78px;
+  }
+
   .lily-d {
-    top: 50px;
+    top: 88px;
+    left: 2px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .lily-o {
+    top: 42px;
+    right: 2%;
+    width: 58px;
+    height: 58px;
   }
 
   .lotus-d {
-    top: 52px;
+    top: 108px;
     left: 6px;
   }
 
   .leaf-a {
-    top: 40px;
+    top: 78px;
     left: 68px;
   }
 
   .leaf-b {
-    top: 86px;
+    top: 148px;
     right: 4px;
   }
 
   .leaf-e {
-    top: 42px;
+    top: 86px;
     right: 68px;
   }
 
   .lily-g {
-    top: 168px;
+    top: 248px;
+  }
+
+  .lily-m {
+    top: 268px;
+    left: 8%;
+  }
+
+  .lily-n {
+    top: 268px;
+    right: 8%;
+  }
+
+  .lily-p,
+  .lily-q {
+    width: 58px;
+    height: 58px;
+  }
+
+  .lily-t,
+  .lily-u {
+    display: none;
+  }
+
+  .moss-c,
+  .leaf-d,
+  .weed-d {
+    display: none;
   }
 
   .about {
@@ -687,13 +693,16 @@ footer p {
 }
 
 @media (max-width: 480px) {
-  .grid {
+  .grid,
+  .grid-4 {
     grid-template-columns: 1fr 1fr;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .card-detail {
-    transition: none;
+  .popup {
+    padding: 14px;
+  }
+
+  .popup h3 {
+    font-size: 20px;
   }
 }
