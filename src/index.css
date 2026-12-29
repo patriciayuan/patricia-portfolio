@@ -78,14 +78,16 @@ main {
 
 .pond-stage {
   position: relative;
-  min-height: min(64vh, 560px);
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .sky {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  min-height: min(64vh, 560px);
+  min-height: 100vh;
+  min-height: 100dvh;
   background:
     url("/pond-tile.svg?v=18") 0 0 / 960px 540px,
     #6395b9;
@@ -210,14 +212,14 @@ main {
 .lily-d { top: 124px; left: 0.8%; width: 70px; height: 70px; }
 .lily-e { bottom: 48px; right: 2%; width: 116px; height: 116px; }
 .lily-f { top: 18px; right: 12%; width: 58px; height: 58px; }
-.lily-g { top: 206px; left: 3%; width: 74px; height: 74px; }
-.lily-h { top: 222px; right: 3.5%; width: 66px; height: 66px; }
+.lily-g { top: 38%; left: 3%; width: 74px; height: 74px; }
+.lily-h { top: 42%; right: 3.5%; width: 66px; height: 66px; }
 .lily-i { top: 8px; left: 15%; width: 62px; height: 62px; }
 .lily-j { top: 12px; right: 19%; width: 54px; height: 54px; }
 .lily-k { bottom: 32px; left: 21%; width: 92px; height: 92px; }
 .lily-l { bottom: 30px; right: 21%; width: 60px; height: 60px; }
-.lily-m { top: 164px; left: 10%; width: 56px; height: 56px; }
-.lily-n { top: 152px; right: 10%; width: 52px; height: 52px; }
+.lily-m { top: 30%; left: 10%; width: 56px; height: 56px; }
+.lily-n { top: 28%; right: 10%; width: 52px; height: 52px; }
 .lily-o { top: 80px; right: 7%; width: 104px; height: 104px; }
 .lily-p { bottom: 22px; left: 1.5%; width: 78px; height: 78px; }
 .lily-q { bottom: 18px; right: 1.5%; width: 86px; height: 86px; }
@@ -240,9 +242,9 @@ main {
   height: 38px;
 }
 .leaf-a { top: 92px; left: 7%; transform: rotate(-18deg); }
-.leaf-b { top: 188px; right: 2%; width: 28px; height: 28px; transform: rotate(22deg); }
+.leaf-b { top: 36%; right: 2%; width: 28px; height: 28px; transform: rotate(22deg); }
 .leaf-c { bottom: 36px; right: 14%; width: 26px; height: 26px; transform: rotate(-8deg); }
-.leaf-d { top: 268px; left: 15%; width: 24px; height: 24px; transform: rotate(14deg); }
+.leaf-d { top: 52%; left: 15%; width: 24px; height: 24px; transform: rotate(14deg); }
 .leaf-e { top: 108px; right: 12%; width: 26px; height: 26px; transform: rotate(-26deg); }
 .leaf-f { bottom: 78px; left: 8%; width: 28px; height: 28px; transform: rotate(18deg); }
 .leaf-g { top: 48px; left: 27%; width: 22px; height: 22px; transform: rotate(-12deg); }
@@ -259,7 +261,7 @@ main {
 .weed-a { top: 72px; left: 11%; }
 .weed-b { top: 80px; right: 17%; width: 54px; height: 38px; }
 .weed-c { bottom: 88px; right: 19%; width: 50px; height: 36px; }
-.weed-d { top: 242px; left: 7%; width: 56px; height: 40px; }
+.weed-d { top: 48%; left: 7%; width: 56px; height: 40px; }
 .weed-e { bottom: 112px; left: 25%; width: 48px; height: 34px; }
 .weed-f { top: 18px; left: 28%; width: 52px; height: 38px; }
 .weed-g { bottom: 28px; right: 28%; width: 50px; height: 36px; }
@@ -273,7 +275,7 @@ main {
 }
 .moss-a { bottom: 20px; left: 32%; }
 .moss-b { bottom: 22px; right: 31%; width: 56px; }
-.moss-c { top: 300px; left: 5%; width: 48px; }
+.moss-c { top: 58%; left: 5%; width: 48px; }
 .moss-d { bottom: 18px; left: 6%; width: 52px; }
 .moss-e { bottom: 18px; right: 6%; width: 52px; }
 
@@ -287,7 +289,7 @@ main {
 .lotus-d { top: 142px; left: 4.5%; width: 32px; height: 32px; }
 .lotus-e { top: 20px; left: 23%; width: 30px; height: 30px; }
 .lotus-f { bottom: 48px; left: 28%; width: 28px; height: 28px; }
-.lotus-g { top: 192px; right: 6.5%; width: 32px; height: 32px; }
+.lotus-g { top: 36%; right: 6.5%; width: 32px; height: 32px; }
 .lotus-h { bottom: 58px; left: 6%; width: 30px; height: 30px; }
 .lotus-i { bottom: 56px; right: 5.5%; width: 30px; height: 30px; }
 
@@ -588,11 +590,6 @@ footer p {
     font-size: 15px;
   }
 
-  .pond-stage,
-  .sky {
-    min-height: 380px;
-  }
-
   .pond-title {
     padding: 52px 18px 58px;
   }
@@ -630,6 +627,13 @@ footer p {
     height: 58px;
   }
 
+  .lily-h {
+    top: 58%;
+    right: 2%;
+    width: 48px;
+    height: 48px;
+  }
+
   .lotus-d {
     top: 108px;
     left: 6px;
@@ -641,7 +645,7 @@ footer p {
   }
 
   .leaf-b {
-    top: 148px;
+    top: 34%;
     right: 4px;
   }
 
@@ -651,16 +655,16 @@ footer p {
   }
 
   .lily-g {
-    top: 248px;
+    top: 62%;
   }
 
   .lily-m {
-    top: 268px;
+    top: 68%;
     left: 8%;
   }
 
   .lily-n {
-    top: 268px;
+    top: 68%;
     right: 8%;
   }
 
